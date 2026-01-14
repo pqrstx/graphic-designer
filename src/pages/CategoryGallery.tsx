@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import PortfolioHeader from "@/components/PortfolioHeader";
 import PhotographerBio from "@/components/PhotographerBio";
@@ -6,122 +6,106 @@ import PortfolioFooter from "@/components/PortfolioFooter";
 import MasonryGallery from "@/components/MasonryGallery";
 import Lightbox from "@/components/Lightbox";
 import SEO from "@/components/SEO";
-import { fetchMixedMedia } from "@/services/pexels";
-
-const validCategories = ['selected', 'commissioned', 'editorial', 'personal', 'all'];
+import { useProjects, useCategories } from "@/hooks/useProjects";
 
 const CategoryGallery = () => {
   const { category } = useParams<{ category: string }>();
-  const [images, setImages] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
-  const [page, setPage] = useState(1);
 
-  // Validate category
-  if (!category || !validCategories.includes(category.toLowerCase())) {
+  const { data: categories } = useCategories();
+  const { data: projects, isLoading, error } = useProjects(category);
+
+  // Validate category exists
+  const validCategory = categories?.find((c) => c.slug === category);
+  if (categories && !validCategory) {
     return <Navigate to="/" replace />;
   }
 
-  const categoryUpper = category.toUpperCase();
-
-  useEffect(() => {
-    const loadImages = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const data = await fetchMixedMedia(categoryUpper, page, 20);
-        setImages(data.items);
-      } catch (err) {
-        console.error('Error fetching Pexels media:', err);
-        setError('Failed to load images. Please try again later.');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadImages();
-  }, [categoryUpper, page]);
+  // Transform projects to gallery format
+  const displayImages = projects?.map((project) => ({
+    src: project.thumbnail_url || '',
+    alt: project.title,
+    width: 800,
+    height: 600,
+    photographer: project.title,
+    client: project.category?.name || '',
+  })) || [];
 
   const handleImageClick = (index: number) => {
     setLightboxIndex(index);
     setLightboxOpen(true);
   };
 
-  const getCategoryTitle = (cat: string) => {
-    const titles: Record<string, string> = {
-      'selected': 'Selected Works',
-      'commissioned': 'Commissioned Projects',
-      'editorial': 'Editorial Photography',
-      'personal': 'Personal Projects',
-      'all': 'All Photography'
-    };
-    return titles[cat] || 'Gallery';
+  const getCategoryTitle = () => {
+    return validCategory?.name || 'Gallery';
   };
 
-  const getCategoryDescription = (cat: string) => {
+  const getCategoryDescription = () => {
     const descriptions: Record<string, string> = {
-      'selected': 'Curated selection of luxury fashion campaigns and high-end editorial work showcasing contemporary minimalism and timeless elegance.',
-      'commissioned': 'Commercial fashion campaigns for luxury brands, featuring product photography with clean aesthetics and professional execution.',
-      'editorial': 'Editorial fashion photography for leading publications, combining artistic vision with commercial excellence.',
-      'personal': 'Artistic personal projects exploring black and white photography, intimate portraiture, and creative experimentation.',
-      'all': 'Complete portfolio spanning fashion campaigns, editorial work, and personal projects with a distinctive minimalist aesthetic.'
+      'branding': 'Logo design, brand identity systems, and visual branding for businesses of all sizes.',
+      'ui-ux': 'User interface and experience design for web and mobile applications.',
+      'print': 'Print design including posters, brochures, packaging, and marketing materials.',
+      'illustration': 'Custom illustrations, digital art, and creative visual storytelling.',
     };
-    return descriptions[cat] || 'Explore the collection';
+    return descriptions[category || ''] || 'Explore the collection';
   };
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": `${getCategoryTitle(category)} - Morgan Blake`,
-    "description": getCategoryDescription(category),
-    "url": `https://morganblake.com/category/${category}`,
+    "name": `${getCategoryTitle()} - Your Name`,
+    "description": getCategoryDescription(),
+    "url": `https://yourname.com/category/${category}`,
     "creator": {
       "@type": "Person",
-      "name": "Morgan Blake"
+      "name": "Your Name"
     }
   };
 
   return (
     <>
       <SEO
-        title={`${getCategoryTitle(category)} - Morgan Blake`}
-        description={getCategoryDescription(category)}
+        title={`${getCategoryTitle()} - Your Name`}
+        description={getCategoryDescription()}
         canonicalUrl={`/category/${category}`}
         jsonLd={jsonLd}
       />
 
-      <PortfolioHeader
-        activeCategory={categoryUpper}
-      />
+      <PortfolioHeader activeCategory={category || ''} />
 
       <main>
         <PhotographerBio />
 
         {error && (
           <div className="text-center py-20">
-            <p className="text-destructive">{error}</p>
+            <p className="text-destructive">Failed to load projects. Please try again later.</p>
           </div>
         )}
 
-        {!error && images.length > 0 && (
+        {isLoading && (
+          <div className="text-center py-20">
+            <p className="text-muted-foreground">Loading projects...</p>
+          </div>
+        )}
+
+        {!error && !isLoading && displayImages.length > 0 && (
           <MasonryGallery
-            images={images}
+            images={displayImages}
             onImageClick={handleImageClick}
           />
         )}
 
-        {!loading && !error && images.length === 0 && (
+        {!isLoading && !error && displayImages.length === 0 && (
           <div className="text-center py-20">
-            <p className="text-muted-foreground">No images found in this category.</p>
+            <p className="text-muted-foreground">No projects in this category yet.</p>
           </div>
         )}
       </main>
 
-      {lightboxOpen && images.length > 0 && (
+      {lightboxOpen && displayImages.length > 0 && (
         <Lightbox
-          images={images}
+          images={displayImages}
           initialIndex={lightboxIndex}
           onClose={() => setLightboxOpen(false)}
         />

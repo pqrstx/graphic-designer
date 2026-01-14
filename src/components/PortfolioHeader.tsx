@@ -3,21 +3,16 @@ import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import FocusTrap from "focus-trap-react";
 import { TextRoll } from "@/components/ui/text-roll";
+import { useCategories } from "@/hooks/useProjects";
 
 interface PortfolioHeaderProps {
   activeCategory: string;
 }
 
-const categories = [
-  "SELECTED",
-  "COMMISSIONED",
-  "EDITORIAL",
-  "PERSONAL",
-];
-
 const PortfolioHeader = ({ activeCategory }: PortfolioHeaderProps) => {
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { data: categories } = useCategories();
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -53,10 +48,10 @@ const PortfolioHeader = ({ activeCategory }: PortfolioHeaderProps) => {
         >
           {hoveredItem === 'name' ? (
             <TextRoll duration={0.3} getEnterDelay={(i) => i * 0.02} getExitDelay={(i) => i * 0.02}>
-              MORGAN BLAKE
+              YOUR NAME
             </TextRoll>
           ) : (
-            "MORGAN BLAKE"
+            "YOUR NAME"
           )}
         </Link>
 
@@ -72,43 +67,43 @@ const PortfolioHeader = ({ activeCategory }: PortfolioHeaderProps) => {
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-3">
-        {categories.map((category) => (
+          {categories?.map((category) => (
+            <Link
+              key={category.slug}
+              to={`/category/${category.slug}`}
+              onMouseEnter={() => setHoveredItem(category.slug)}
+              onMouseLeave={() => setHoveredItem(null)}
+              className={`text-[10px] md:text-[11px] uppercase tracking-widest font-inter transition-colors whitespace-nowrap ${
+                activeCategory === category.slug
+                  ? "text-foreground font-medium"
+                  : "text-muted-foreground hover:text-foreground/80"
+              }`}
+            >
+              {hoveredItem === category.slug ? (
+                <TextRoll duration={0.3} getEnterDelay={(i) => i * 0.02} getExitDelay={(i) => i * 0.02}>
+                  {category.name.toUpperCase()}
+                </TextRoll>
+              ) : (
+                category.name.toUpperCase()
+              )}
+            </Link>
+          ))}
+        
           <Link
-            key={category}
-            to={`/category/${category.toLowerCase()}`}
-            onMouseEnter={() => setHoveredItem(category)}
+            to="/about"
+            className="text-[10px] md:text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors font-inter whitespace-nowrap"
+            onMouseEnter={() => setHoveredItem('about')}
             onMouseLeave={() => setHoveredItem(null)}
-            className={`text-[10px] md:text-[11px] uppercase tracking-widest font-inter transition-colors whitespace-nowrap ${
-              activeCategory === category
-                ? "text-foreground font-medium"
-                : "text-muted-foreground hover:text-foreground/80"
-            }`}
           >
-            {hoveredItem === category ? (
+            {hoveredItem === 'about' ? (
               <TextRoll duration={0.3} getEnterDelay={(i) => i * 0.02} getExitDelay={(i) => i * 0.02}>
-                {category}
+                ABOUT
               </TextRoll>
             ) : (
-              category
+              "ABOUT"
             )}
           </Link>
-        ))}
-        
-        <Link
-          to="/about"
-          className="text-[10px] md:text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors font-inter whitespace-nowrap"
-          onMouseEnter={() => setHoveredItem('about')}
-          onMouseLeave={() => setHoveredItem(null)}
-        >
-          {hoveredItem === 'about' ? (
-            <TextRoll duration={0.3} getEnterDelay={(i) => i * 0.02} getExitDelay={(i) => i * 0.02}>
-              ABOUT
-            </TextRoll>
-          ) : (
-            "ABOUT"
-          )}
-        </Link>
-      </div>
+        </div>
 
         {/* Mobile Menu Overlay */}
         {mobileMenuOpen && (
@@ -133,18 +128,18 @@ const PortfolioHeader = ({ activeCategory }: PortfolioHeaderProps) => {
               {/* Mobile Navigation Links */}
               <nav className="flex flex-col items-center justify-center gap-8 px-8 pt-12">
                 {/* Categories */}
-                {categories.map((category) => (
+                {categories?.map((category) => (
                   <Link
-                    key={category}
-                    to={`/category/${category.toLowerCase()}`}
+                    key={category.slug}
+                    to={`/category/${category.slug}`}
                     onClick={() => setMobileMenuOpen(false)}
                     className={`text-lg uppercase tracking-widest font-inter transition-colors ${
-                      activeCategory === category
+                      activeCategory === category.slug
                         ? "text-foreground font-medium"
                         : "text-muted-foreground"
                     }`}
                   >
-                    {category}
+                    {category.name.toUpperCase()}
                   </Link>
                 ))}
 

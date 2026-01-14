@@ -1,11 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import PortfolioHeader from "@/components/PortfolioHeader";
 import PortfolioFooter from "@/components/PortfolioFooter";
 import SEO from "@/components/SEO";
-import { fetchPexelsPhotos } from "@/services/pexels";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -28,8 +27,6 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 const About = () => {
-  const [portrait, setPortrait] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -56,111 +53,53 @@ const About = () => {
     }, 1000);
   };
 
-  useEffect(() => {
-    const loadPortrait = async () => {
-      try {
-        // Fetch a professional photographer portrait from Pexels
-        const data = await fetchPexelsPhotos('PERSONAL', 1, 1); // Personal category has artistic portraits
-        if (data.photos.length > 0) {
-          const photo = data.photos[0];
-          setPortrait({
-            src: photo.src.large2x,
-            alt: photo.alt || 'Portrait',
-            width: photo.width,
-            height: photo.height,
-          });
-        }
-      } catch (err) {
-        console.error('Error fetching portrait:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadPortrait();
-  }, []);
-
   return (
     <>
       <SEO
-        title="About - Morgan Blake"
-        description="Learn about Morgan Blake, a production photographer specializing in fashion, editorial, and commercial photography."
+        title="About - Your Name"
+        description="Learn about Your Name, a graphic designer specializing in branding, UI/UX, print design, and illustration."
         canonicalUrl="/about"
       />
 
-      <PortfolioHeader
-        activeCategory=""
-      />
+      <PortfolioHeader activeCategory="" />
       
       <main className="min-h-screen">
         <section className="max-w-[1600px] mx-auto pt-20 pb-12 md:pt-24 md:pb-16">
           <div className="text-center space-y-8 mb-16 px-3 md:px-5 max-w-2xl mx-auto">
             <div className="space-y-4">
               <h1 className="font-playfair text-4xl md:text-5xl text-foreground">
-                Morgan Blake
+                Your Name
               </h1>
               <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-inter">
-                PRODUCTION & PHOTOGRAPHY
+                GRAPHIC DESIGNER
               </p>
             </div>
-
-            {/* Portrait */}
-            {!loading && portrait && (
-              <div className="max-w-xs mx-auto border border-foreground/10 overflow-hidden">
-                <picture className="relative block">
-                  {portrait.width && portrait.height && (
-                    <svg
-                      width={portrait.width}
-                      height={portrait.height}
-                      viewBox={`0 0 ${portrait.width} ${portrait.height}`}
-                      className="w-full h-auto"
-                    >
-                      <rect
-                        width={portrait.width}
-                        height={portrait.height}
-                        fill="white"
-                      />
-                    </svg>
-                  )}
-                  <img
-                    src={portrait.src}
-                    alt={portrait.alt}
-                    className="absolute top-0 left-0 w-full h-auto grayscale"
-                    style={{
-                      opacity: loading ? 0 : 1,
-                      transition: 'opacity 0.5s ease-out'
-                    }}
-                  />
-                </picture>
-              </div>
-            )}
           </div>
 
           {/* Bio Section */}
           <div className="max-w-2xl mx-auto px-3 md:px-5 space-y-8 text-center text-foreground/80 text-sm leading-relaxed mb-16">
             <p>
-              Production photographer specializing in fashion, editorial, and commercial photography.
-              Creating compelling imagery with technical precision and creative vision for global brands
-              and publications.
+              Creative graphic designer with a passion for crafting visual identities that tell compelling stories.
+              Specializing in branding, UI/UX design, print materials, and illustration.
             </p>
 
             <p>
-              Full production services including art buying, location scouting, casting, and on-set
-              management. Collaborative approach ensuring seamless execution from concept to delivery.
+              I believe in the power of thoughtful design to connect brands with their audiences.
+              Every project is an opportunity to create something meaningful and memorable.
             </p>
 
             <div className="pt-8">
               <h2 className="font-playfair text-xl text-foreground mb-4">Services</h2>
               <p className="text-foreground/70 text-xs uppercase tracking-wider leading-loose">
-                Fashion & Editorial Photography / Commercial Production / Art Buying & Creative Direction /
-                Location Scouting / Casting & Talent Coordination
+                Branding & Logo Design / UI/UX Design / Print Design /
+                Illustration / Visual Identity Systems
               </p>
             </div>
 
             <div className="pt-4">
-              <h2 className="font-playfair text-xl text-foreground mb-4">Select Clients</h2>
+              <h2 className="font-playfair text-xl text-foreground mb-4">Tools</h2>
               <p className="text-foreground/70 text-xs uppercase tracking-wider leading-loose">
-                Various fashion brands and editorial publications
+                Figma / Adobe Creative Suite / Sketch / Procreate
               </p>
             </div>
           </div>
