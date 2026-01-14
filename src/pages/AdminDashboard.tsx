@@ -63,7 +63,7 @@ const AdminDashboard = () => {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center space-y-4">
           <h1 className="text-2xl font-playfair">Access Denied</h1>
-          <p className="text-muted-foreground">
+          <p className="text-foreground">
             You don't have permission to access this page.
           </p>
           <Button onClick={() => navigate("/")}>Go to Portfolio</Button>
@@ -86,7 +86,7 @@ const AdminDashboard = () => {
           <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
             <div>
               <h1 className="font-playfair text-2xl text-foreground">Dashboard</h1>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-foreground">
                 Logged in as {user?.email}
               </p>
             </div>
@@ -133,12 +133,12 @@ const AdminDashboard = () => {
 
           {/* Projects Grid */}
           {projectsLoading ? (
-            <div className="text-center py-12 text-muted-foreground">
+            <div className="text-center py-12 text-foreground">
               Loading projects...
             </div>
           ) : filteredProjects?.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-muted-foreground mb-4">No projects yet.</p>
+              <p className="text-foreground mb-4">No projects yet.</p>
               <Button onClick={() => navigate("/admin/project/new")}>
                 <Plus className="w-4 h-4 mr-2" />
                 Add Your First Project
@@ -160,12 +160,12 @@ const AdminDashboard = () => {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                      <div className="w-full h-full flex items-center justify-center text-foreground">
                         No image
                       </div>
                     )}
                     {!project.is_published && (
-                      <div className="absolute top-2 right-2 bg-background/90 px-2 py-1 rounded text-xs flex items-center gap-1">
+                      <div className="absolute top-2 right-2 bg-background px-2 py-1 rounded text-xs flex items-center gap-1">
                         <EyeOff className="w-3 h-3" />
                         Draft
                       </div>
@@ -177,7 +177,7 @@ const AdminDashboard = () => {
                     <h3 className="font-medium text-foreground mb-1 line-clamp-1">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground mb-3">
+                    <p className="text-sm text-foreground mb-3">
                       {getCategoryName(project.category_id)}
                     </p>
 

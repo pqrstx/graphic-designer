@@ -7,8 +7,8 @@ const NotFound = () => {
   return (
     <>
       <SEO
-        title="404 - Page Not Found | Morgan Blake"
-        description="The page you're looking for doesn't exist or has been moved. Return to our homepage to explore fashion photography."
+        title="404 - Page Not Found | ENOC"
+        description="The page you're looking for doesn't exist or has been moved. Return to our homepage to explore graphic design work."
         canonicalUrl="/404"
         ogType="website"
       />
@@ -23,7 +23,7 @@ const NotFound = () => {
           <p className="text-2xl md:text-3xl font-light tracking-tight mb-4">
             Page not found
           </p>
-          <p className="text-lg text-muted-foreground mb-12 max-w-md mx-auto">
+          <p className="text-lg text-foreground mb-12 max-w-md mx-auto">
             The page you're looking for doesn't exist or has been moved.
           </p>
           <Link

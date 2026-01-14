@@ -1,7 +1,7 @@
 import { Component, ReactNode } from "react";
 import { Link } from "react-router-dom";
-import Header from "./Header";
-import Footer from "./Footer";
+import PortfolioHeader from "./PortfolioHeader";
+import PortfolioFooter from "./PortfolioFooter";
 
 interface Props {
   children: ReactNode;
@@ -30,7 +30,7 @@ class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <>
-          <Header />
+          <PortfolioHeader activeCategory="" />
           
           <main id="main-content" className="min-h-screen flex items-center justify-center px-8 animate-fade-in">
             <div className="text-center max-w-2xl">
@@ -40,7 +40,7 @@ class ErrorBoundary extends Component<Props, State> {
               <p className="text-2xl md:text-3xl font-light tracking-tight mb-4">
                 Something went wrong
               </p>
-              <p className="text-lg text-muted-foreground mb-12 max-w-md mx-auto">
+              <p className="text-lg text-foreground mb-12 max-w-md mx-auto">
                 We encountered an unexpected error. Please try refreshing the page or return home.
               </p>
               <div className="flex gap-4 justify-center flex-wrap">
@@ -60,7 +60,7 @@ class ErrorBoundary extends Component<Props, State> {
             </div>
           </main>
 
-          <Footer />
+          <PortfolioFooter />
         </>
       );
     }
