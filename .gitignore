@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Environment variables and API keys
+.env
+.env.local
+.env.*.local
+.env.production.local
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -22,3 +28,20 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Sensitive files
+*.key
+*.pem
+*.crt
+.ssh
+.credentials
+config.local.*
+secrets.*
+
+# Supabase sensitive files
+supabase/.env*
+supabase/.secrets*
+
+# OS files
+Thumbs.db
+.thumbsdb
