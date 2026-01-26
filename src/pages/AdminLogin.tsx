@@ -26,7 +26,8 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 
 const AdminLogin = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { signIn } = useAuth();
+  const [isSignUp, setIsSignUp] = useState(false);
+  const { signIn, signUp } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -40,6 +41,28 @@ const AdminLogin = () => {
 
   const onSubmit = async (data: LoginFormValues) => {
     setIsSubmitting(true);
+    
+    if (isSignUp) {
+      const { error } = await signUp(data.email, data.password);
+      
+      if (error) {
+        toast({
+          title: "Sign up failed",
+          description: error.message,
+          variant: "destructive",
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
+      toast({
+        title: "Account created!",
+        description: "You can now sign in with your credentials.",
+      });
+      setIsSignUp(false);
+      setIsSubmitting(false);
+      return;
+    }
     
     const { error } = await signIn(data.email, data.password);
     
@@ -64,8 +87,8 @@ const AdminLogin = () => {
   return (
     <>
       <SEO
-        title="Admin Login"
-        description="Admin login page"
+        title={isSignUp ? "Admin Sign Up" : "Admin Login"}
+        description="Admin authentication page"
         canonicalUrl="/admin/login"
       />
 
@@ -73,10 +96,10 @@ const AdminLogin = () => {
         <div className="w-full max-w-md space-y-8">
           <div className="text-center">
             <h1 className="font-playfair text-3xl text-foreground">
-              Admin Login
+              {isSignUp ? "Create Admin Account" : "Admin Login"}
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Sign in to manage your portfolio
+              {isSignUp ? "Sign up to manage your portfolio" : "Sign in to manage your portfolio"}
             </p>
           </div>
 
@@ -129,18 +152,29 @@ const AdminLogin = () => {
                 disabled={isSubmitting}
                 className="w-full"
               >
-                {isSubmitting ? "Signing in..." : "Sign In"}
+                {isSubmitting 
+                  ? (isSignUp ? "Creating account..." : "Signing in...") 
+                  : (isSignUp ? "Create Account" : "Sign In")}
               </Button>
             </form>
           </Form>
 
-          <div className="text-center">
-            <a
-              href="/"
+          <div className="text-center space-y-4">
+            <button
+              type="button"
+              onClick={() => setIsSignUp(!isSignUp)}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              ← Back to portfolio
-            </a>
+              {isSignUp ? "Already have an account? Sign in" : "Need an account? Sign up"}
+            </button>
+            <div>
+              <a
+                href="/"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                ← Back to portfolio
+              </a>
+            </div>
           </div>
         </div>
       </div>
