@@ -173,7 +173,7 @@ const AdminProjectForm = () => {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center space-y-4">
           <h1 className="text-2xl font-playfair">Access Denied</h1>
-          <p className="text-muted-foreground">
+          <p className="text-foreground">
             You don't have permission to access this page.
           </p>
           <Button onClick={() => navigate("/")}>Go to Portfolio</Button>
@@ -185,7 +185,7 @@ const AdminProjectForm = () => {
   if (isEditing && projectLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+        <Loader2 className="w-8 h-8 animate-spin text-foreground" />
       </div>
     );
   }
@@ -305,11 +305,11 @@ const AdminProjectForm = () => {
                       disabled={isUploading}
                     />
                     {isUploading ? (
-                      <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+                      <Loader2 className="w-6 h-6 animate-spin text-foreground" />
                     ) : (
                       <>
-                        <Upload className="w-6 h-6 text-muted-foreground mb-2" />
-                        <span className="text-sm text-muted-foreground">
+                        <Upload className="w-6 h-6 text-foreground mb-2" />
+                        <span className="text-sm text-foreground">
                           Upload thumbnail
                         </span>
                       </>
@@ -350,11 +350,11 @@ const AdminProjectForm = () => {
                       disabled={isUploading}
                     />
                     {isUploading ? (
-                      <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+                      <Loader2 className="w-6 h-6 animate-spin text-foreground" />
                     ) : (
                       <>
-                        <Upload className="w-5 h-5 text-muted-foreground mb-1" />
-                        <span className="text-xs text-muted-foreground">Add</span>
+                        <Upload className="w-5 h-5 text-foreground mb-1" />
+                        <span className="text-xs text-foreground">Add</span>
                       </>
                     )}
                   </label>

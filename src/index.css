@@ -47,6 +47,32 @@ All colors MUST be HSL.
     --gray-600: 0 0% 40%;
     --gray-800: 0 0% 15%;
     --gray-900: 0 0% 10%;
+
+    /* Typography Scale */
+    --fs-xs: 0.75rem;     /* 12px */
+    --fs-sm: 0.875rem;    /* 14px */
+    --fs-base: 1rem;      /* 16px */
+    --fs-lg: 1.125rem;    /* 18px */
+    --fs-xl: 1.25rem;     /* 20px */
+    --fs-2xl: 1.5rem;     /* 24px */
+    --fs-3xl: 1.875rem;   /* 30px */
+    --fs-4xl: 2.25rem;    /* 36px */
+    --fs-5xl: 3rem;       /* 48px */
+    --fs-6xl: 3.75rem;    /* 60px */
+
+    /* Typography Hierarchy */
+    --h1-size-mobile: var(--fs-4xl);
+    --h1-size-desktop: var(--fs-6xl);
+    --h2-size-mobile: var(--fs-3xl);
+    --h2-size-desktop: var(--fs-5xl);
+    --h3-size-mobile: var(--fs-xl);
+    --h3-size-desktop: var(--fs-2xl);
+    --body-size: var(--fs-sm);
+    --caps-size: 11px;
+    
+    /* Nav & Logo */
+    --logo-size: var(--fs-2xl);
+    --nav-size: var(--fs-sm);
   }
 
   .dark {
@@ -111,6 +137,41 @@ All colors MUST be HSL.
   [data-rmiz-modal-img] {
     border-radius: 0.5rem;
   }
+
+  /* Typography Component Classes */
+  .heading-h1 {
+    @apply font-playfair tracking-tight;
+    font-size: var(--h1-size-mobile);
+  }
+  @screen md {
+    .heading-h1 { font-size: var(--h1-size-desktop); }
+  }
+
+  .heading-h2 {
+    @apply font-playfair tracking-tight;
+    font-size: var(--h2-size-mobile);
+  }
+  @screen md {
+    .heading-h2 { font-size: var(--h2-size-desktop); }
+  }
+
+  .heading-h3 {
+    @apply font-playfair tracking-tight;
+    font-size: var(--h3-size-mobile);
+  }
+  @screen md {
+    .heading-h3 { font-size: var(--h3-size-desktop); }
+  }
+
+  .text-body {
+    @apply font-inter leading-relaxed;
+    font-size: var(--body-size);
+  }
+
+  .text-caps {
+    @apply font-inter uppercase tracking-[0.3em];
+    font-size: var(--caps-size);
+  }
 }
 
 @keyframes marquee-rtl {
@@ -129,6 +190,7 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground font-inter;
+    font-family: "Share Tech", system-ui, sans-serif;
   }
 
   /* Global focus styles for keyboard navigation */

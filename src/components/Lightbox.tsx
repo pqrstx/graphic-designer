@@ -4,9 +4,8 @@ interface LightboxProps {
   images: { 
     src: string; 
     alt: string;
-    photographer?: string;
+    designer?: string;
     client?: string;
-    location?: string;
     details?: string;
   }[];
   initialIndex: number;
@@ -103,7 +102,7 @@ const Lightbox = ({ images, initialIndex, onClose }: LightboxProps) => {
       {/* Back Button - Top Left */}
       <button
         onClick={onClose}
-        className="fixed top-0 left-0 w-16 h-16 md:w-[6em] md:h-[6em] z-[200] flex items-center justify-center opacity-30 hover:opacity-100 transition-opacity"
+        className="fixed top-0 left-0 w-16 h-16 md:w-[6em] md:h-[6em] z-[200] flex items-center justify-center text-foreground hover:opacity-70 transition-all"
         aria-label="Close lightbox"
       >
         <svg viewBox="0 0 60.08 60.08" className="absolute left-6 top-6 md:left-[2.4em] md:top-[2.4em] w-6 h-6 md:w-[1.8em] md:h-[1.8em]">
@@ -111,7 +110,7 @@ const Lightbox = ({ images, initialIndex, onClose }: LightboxProps) => {
             d="M25.64,58.83L2.56,30.04,25.64,1.25" 
             fill="none"
             fillRule="evenodd"
-            stroke="#000"
+            stroke="currentColor"
             strokeWidth="3.5"
             strokeMiterlimit="10"
           />
@@ -120,7 +119,7 @@ const Lightbox = ({ images, initialIndex, onClose }: LightboxProps) => {
 
       {/* Page Indicator Near Cursor */}
       <div 
-        className="fixed z-[102] text-foreground/60 text-sm font-inter tracking-wide pointer-events-none"
+        className="fixed z-[102] text-foreground text-sm font-inter tracking-wide pointer-events-none"
         style={{ 
           left: `${cursorPos.x + 20}px`, 
           top: `${cursorPos.y + 20}px` 
@@ -130,16 +129,16 @@ const Lightbox = ({ images, initialIndex, onClose }: LightboxProps) => {
       </div>
 
       {/* Museum-style Project Details - Bottom Left */}
-      <div className="fixed bottom-8 left-8 z-[101] text-foreground/60 text-xs font-inter leading-relaxed max-w-xs pointer-events-none">
-        {currentImage.photographer && (
-          <div className="mb-1">{currentImage.photographer}</div>
+      <div className="fixed bottom-8 left-8 z-[101] text-foreground text-xs font-inter leading-relaxed max-w-xs pointer-events-none">
+        {currentImage.designer && (
+          <div className="mb-1">{currentImage.designer}</div>
         )}
         {currentImage.client && (
           <div className="mb-1">For {currentImage.client}</div>
         )}
-        {currentImage.location && currentImage.details && (
-          <div className="text-foreground/40">
-            Shot in {currentImage.location}. {currentImage.details}.
+        {currentImage.details && (
+          <div className="text-foreground">
+            {currentImage.details}
           </div>
         )}
       </div>

@@ -72,7 +72,9 @@ const AdminLogin = () => {
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
         <div className="w-full max-w-md space-y-8">
           <div className="text-center">
-            <h1 className="font-playfair text-3xl text-foreground">Admin Login</h1>
+            <h1 className="font-playfair text-3xl text-foreground">
+              Admin Login
+            </h1>
             <p className="mt-2 text-sm text-muted-foreground">
               Sign in to manage your portfolio
             </p>

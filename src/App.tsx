@@ -7,8 +7,8 @@ import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Index from "./pages/Index";
 import About from "./pages/About";
-import Project from "./pages/Project";
-import CategoryGallery from "./pages/CategoryGallery";
+import Services from "./pages/Services";
+import Contact from "./pages/Contact";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminProjectForm from "./pages/AdminProjectForm";
@@ -30,8 +30,8 @@ const App = () => (
               <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/about" element={<About />} />
-                <Route path="/category/:category" element={<CategoryGallery />} />
-                <Route path="/project/:slug" element={<Project />} />
+                <Route path="/services" element={<Services />} />
+                <Route path="/contact" element={<Contact />} />
                 <Route path="/admin/login" element={<AdminLogin />} />
                 <Route
                   path="/admin"

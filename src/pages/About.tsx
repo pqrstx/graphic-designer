@@ -1,200 +1,101 @@
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 import PortfolioHeader from "@/components/PortfolioHeader";
 import PortfolioFooter from "@/components/PortfolioFooter";
+import Testimonials from "@/components/Testimonials";
 import SEO from "@/components/SEO";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { useToast } from "@/hooks/use-toast";
-
-const contactSchema = z.object({
-  name: z.string().trim().min(1, { message: "Name is required" }).max(100, { message: "Name must be less than 100 characters" }),
-  email: z.string().trim().email({ message: "Invalid email address" }).max(255, { message: "Email must be less than 255 characters" }),
-  message: z.string().trim().min(1, { message: "Message is required" }).max(1000, { message: "Message must be less than 1000 characters" }),
-});
-
-type ContactFormValues = z.infer<typeof contactSchema>;
 
 const About = () => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
-
-  const form = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      message: "",
-    },
-  });
-
-  const onSubmit = async (data: ContactFormValues) => {
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    setTimeout(() => {
-      toast({
-        title: "Message sent",
-        description: "Thank you for your inquiry. I'll get back to you soon.",
-      });
-      form.reset();
-      setIsSubmitting(false);
-    }, 1000);
+  const fadeInUp = {
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] as const }
   };
 
   return (
     <>
       <SEO
-        title="About - Your Name"
-        description="Learn about Your Name, a graphic designer specializing in branding, UI/UX, print design, and illustration."
+        title="About - ENOC"
+        description="Learn about ENOC, a graphic designer specializing in branding, UI/UX, print design, and illustration."
         canonicalUrl="/about"
       />
 
       <PortfolioHeader activeCategory="" />
       
       <main className="min-h-screen">
-        <section className="max-w-[1600px] mx-auto pt-20 pb-12 md:pt-24 md:pb-16">
-          <div className="text-center space-y-8 mb-16 px-3 md:px-5 max-w-2xl mx-auto">
-            <div className="space-y-4">
-              <h1 className="font-playfair text-4xl md:text-5xl text-foreground">
-                Your Name
-              </h1>
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-inter">
-                GRAPHIC DESIGNER
-              </p>
-            </div>
-          </div>
-
-          {/* Bio Section */}
-          <div className="max-w-2xl mx-auto px-3 md:px-5 space-y-8 text-center text-foreground/80 text-sm leading-relaxed mb-16">
-            <p>
-              Creative graphic designer with a passion for crafting visual identities that tell compelling stories.
-              Specializing in branding, UI/UX design, print materials, and illustration.
+        <section className="max-w-6xl mx-auto pt-24 pb-12 md:pt-32 md:pb-20 px-4 md:px-6">
+          <motion.div 
+            {...fadeInUp}
+            className="text-center space-y-6 mb-16 px-3 md:px-5 max-w-3xl mx-auto"
+          >
+            <p className="text-caps">
+              OUR STORY
             </p>
+            <h1 className="heading-h1">
+              Design with Purpose, <br /> Driven by Passion.
+            </h1>
+          </motion.div>
 
-            <p>
-              I believe in the power of thoughtful design to connect brands with their audiences.
-              Every project is an opportunity to create something meaningful and memorable.
-            </p>
+          {/* Philosophy Section */}
+          <motion.div 
+            {...fadeInUp}
+            transition={{ ...fadeInUp.transition, delay: 0.1 }}
+            className="max-w-3xl mx-auto px-3 md:px-5 space-y-12 text-center text-foreground mb-24"
+          >
+            <div className="space-y-6">
+              <p className="text-body !text-base md:!text-lg">
+                I am a multidisciplinary designer dedicated to creating visual systems that are as functional as they are beautiful. My journey in design began with a simple curiosity about how visuals shape our perception of the world.
+              </p>
 
-            <div className="pt-8">
-              <h2 className="font-playfair text-xl text-foreground mb-4">Services</h2>
-              <p className="text-foreground/70 text-xs uppercase tracking-wider leading-loose">
-                Branding & Logo Design / UI/UX Design / Print Design /
-                Illustration / Visual Identity Systems
+              <p className="text-body !text-base md:!text-lg">
+                Today, I collaborate with brands of all sizes to translate their unique values into compelling design languages. I believe that every pixel has a purpose and every choice should be intentional.
               </p>
             </div>
 
-            <div className="pt-4">
-              <h2 className="font-playfair text-xl text-foreground mb-4">Tools</h2>
-              <p className="text-foreground/70 text-xs uppercase tracking-wider leading-loose">
-                Figma / Adobe Creative Suite / Sketch / Procreate
-              </p>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-8 pt-12 border-t border-border/30">
+              <div className="space-y-2">
+                <p className="heading-h3 italic">5+</p>
+                <p className="text-caps !text-[10px]">Years Experience</p>
+              </div>
+              <div className="space-y-2">
+                <p className="heading-h3 italic">50+</p>
+                <p className="text-caps !text-[10px]">Projects Completed</p>
+              </div>
+              <div className="space-y-2 col-span-2 md:col-span-1">
+                <p className="heading-h3 italic">100%</p>
+                <p className="text-caps !text-[10px]">Client Satisfaction</p>
+              </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Contact Form Section */}
-          <div className="max-w-xl mx-auto px-3 md:px-5 pt-16">
-            <div className="text-center space-y-4 mb-12">
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-inter">
-                INQUIRIES
-              </p>
-              <h2 className="font-playfair text-4xl md:text-5xl text-foreground">
-                Contact
+          <section
+            id="services-teaser"
+            className="max-w-6xl mx-auto px-4 md:px-6 mb-20"
+          >
+            <motion.div 
+              {...fadeInUp}
+              className="text-center space-y-6 bg-foreground/5 py-20 rounded-[3rem] px-6"
+            >
+              <h2 className="heading-h2">
+                Want to see what <br /> I can do for you?
               </h2>
-              <p className="text-foreground/80 text-sm leading-relaxed">
-                For project inquiries and collaborations.
+              <p className="text-body">
+                Explore my full range of services from branding to digital experiences.
               </p>
-            </div>
-
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-foreground/70 font-inter">
-                        Name *
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="Your name"
-                          className="border-0 border-b border-foreground/20 rounded-none bg-transparent text-foreground px-0 focus-visible:ring-0 focus-visible:border-foreground transition-colors"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-foreground/70 font-inter">
-                        Email *
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          type="email"
-                          placeholder="your@email.com"
-                          className="border-0 border-b border-foreground/20 rounded-none bg-transparent text-foreground px-0 focus-visible:ring-0 focus-visible:border-foreground transition-colors"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-foreground/70 font-inter">
-                        Message *
-                      </FormLabel>
-                      <FormControl>
-                        <Textarea
-                          placeholder="Tell me about your project..."
-                          className="border-0 border-b border-foreground/20 rounded-none bg-transparent text-foreground min-h-[150px] px-0 focus-visible:ring-0 focus-visible:border-foreground transition-colors resize-none"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <div className="pt-4 text-center">
-                  <Button
-                    type="submit"
-                    disabled={isSubmitting}
-                    variant="outline"
-                    className="w-full md:w-auto px-12 py-6 text-sm uppercase tracking-widest font-inter border-foreground/40 hover:bg-foreground hover:text-background transition-all"
-                  >
-                    {isSubmitting ? "Sending..." : "Send"}
-                  </Button>
-                </div>
-              </form>
-            </Form>
-          </div>
+              <div className="pt-4">
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-10 py-4 text-caps !text-[10px] shadow-lg transition-all duration-300 hover:-translate-y-[2px] hover:shadow-xl"
+                >
+                  View Services
+                </Link>
+              </div>
+            </motion.div>
+          </section>
         </section>
+
+        <Testimonials />
       </main>
 
       <PortfolioFooter />
