@@ -55,7 +55,7 @@ const Contact = () => {
 
           <motion.div {...fadeInUp} transition={{ delay: 0.2 }} className="mt-12 p-6 rounded-3xl bg-foreground/[0.03] border border-border/40 text-center">
             <p className="text-body italic">
-              "Good design is obvious. Great design is transparent." — Currently available for select projects starting Q1 2026.
+              "Good design is obvious. Great design is transparent."
             </p>
           </motion.div>
         </section>
