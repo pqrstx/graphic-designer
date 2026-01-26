@@ -13,7 +13,7 @@ const Contact = () => {
   };
 
   const contactLinks = [
-    { icon: <Mail className="w-6 h-6" />, label: "Email", value: "enochmanwari001@gmail.com", href: "mailto:enochmanwari001@gmail.com" },
+    { icon: <Mail className="w-6 h-6" />, label: "Email", value: "Email Me", href: "mailto:enochmanwari001@gmail.com" },
     { icon: <Phone className="w-6 h-6" />, label: "Phone", value: "+254 741 043 078", href: "tel:+254741043078" },
     { icon: <MessageSquare className="w-6 h-6" />, label: "WhatsApp", value: "Chat with me", href: "https://wa.me/254741043078", external: true }
   ];
